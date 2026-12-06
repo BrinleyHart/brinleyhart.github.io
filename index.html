@@ -2022,7 +2022,87 @@ Watch games as they happen, then return to the schedule above to replay full-gam
   </p>
 
   <!-- CP3 PHOTO GALLERY -->
+<div style="margin:30px auto;text-align:center;">
+  <img
+    src="cp3-poster.png"
+    alt="Brinley Hart - CP3 National Middle School Combine Official Poster"
+    loading="lazy"
+    style="width:100%;max-width:450px;height:auto;border:2px solid #c5a061;border-radius:12px;display:block;margin:0 auto;box-shadow:0 8px 25px rgba(0,0,0,0.35);"
+  >
+</div>
+  <!-- CP3 ROTATING PHOTO GALLERY -->
+<div style="margin:30px auto;text-align:center;">
 
+  <h3 style="color:#78c4f0;font-size:22px;margin-bottom:8px;">
+    CP3 PHOTO GALLERY
+  </h3>
+
+  <p style="color:#c5a061;font-style:italic;">
+    Moments from the Combine
+  </p>
+
+  <img
+    id="cp3-slide"
+    src="cp3-01.jpg"
+    alt="Brinley Hart CP3 Combine photoshoot"
+    style="width:100%;max-width:400px;height:480px;object-fit:contain;background:#061f38;border:1px solid #c5a061;border-radius:12px;display:block;margin:20px auto;"
+  >
+
+  <div style="display:flex;justify-content:center;align-items:center;gap:20px;">
+
+    <button type="button" onclick="cp3Move(-1)" style="background:#c5a061;color:#061f38;border:0;border-radius:6px;padding:10px 18px;cursor:pointer;">
+      &#10094;
+    </button>
+
+    <span id="cp3-counter" style="color:white;">
+      1 / 10
+    </span>
+
+    <button type="button" onclick="cp3Move(1)" style="background:#c5a061;color:#061f38;border:0;border-radius:6px;padding:10px 18px;cursor:pointer;">
+      &#10095;
+    </button>
+
+    <button type="button" id="cp3-pause" onclick="cp3Toggle()" style="background:#c5a061;color:#061f38;border:0;border-radius:6px;padding:10px;cursor:pointer;">
+      Pause
+    </button>
+
+  </div>
+</div>
+
+<script>
+let cp3Index = 1;
+let cp3Timer = null;
+
+function cp3Move(direction) {
+  cp3Index = ((cp3Index - 1 + direction + 10) % 10) + 1;
+  document.getElementById("cp3-slide").src =
+    "cp3-" + String(cp3Index).padStart(2, "0") + ".jpg";
+  document.getElementById("cp3-counter").textContent =
+    cp3Index + " / 10";
+}
+
+function cp3Toggle() {
+  if (cp3Timer !== null) {
+    clearInterval(cp3Timer);
+    cp3Timer = null;
+    document.getElementById("cp3-pause").textContent = "Play";
+  } else {
+    cp3Timer = setInterval(function() {
+      cp3Move(1);
+    }, 4000);
+    document.getElementById("cp3-pause").textContent = "Pause";
+  }
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  cp3Timer = setInterval(function() {
+    cp3Move(1);
+  }, 4000);
+} else {
+  document.getElementById("cp3-pause").textContent = "Play";
+}
+</script>
+<!-- END CP3 ROTATING PHOTO GALLERY -->
   <div style="margin:25px auto;padding:25px;border:1px solid #c5a061;border-radius:10px;">
     <h3 style="color:#78c4f0;margin:0 0 10px;">
       OFFICIAL COMBINE HIGHLIGHTS
