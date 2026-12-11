@@ -305,6 +305,91 @@ linear-gradient(110deg,#123b5b,#174b70);;color:white;min-height:560px;display:gr
     animation: none;
   }
 }
+/* MOBILE PLAYER STAT BOXES */
+@media screen and (max-width: 768px) {
+
+  .season-game > div[style*="repeat(3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100%;
+  }
+
+  .season-game > div[style*="repeat(3"] > div {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 3px !important;
+  }
+
+  .season-game > div[style*="repeat(3"] > div > div:last-child {
+    font-size: 10px !important;
+    overflow-wrap: anywhere;
+  }
+
+}
+  /* MOBILE RESPONSIVE FIXES */
+@media screen and (max-width: 768px) {
+
+  .season-stats-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  .season-game {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px !important;
+    overflow-wrap: anywhere;
+    scroll-margin-top: 180px !important;
+  }
+
+  .team-matchup {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .matchup-team {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .matchup-team img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .team-name {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .matchup-vs {
+    white-space: nowrap !important;
+    font-size: 20px !important;
+  }
+
+  header .nav {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px !important;
+  }
+
+  header nav {
+    display: flex;
+    flex-wrap: wrap !important;
+    justify-content: center;
+    width: 100%;
+    gap: 10px !important;
+  }
+
+  header nav a {
+    font-size: 11px !important;
+  }
+
+}
 </style>
 </style></head><body>
 <header>
@@ -925,7 +1010,7 @@ margin: 5px 0;
   <td><a href="https://youtube.com/live/G-Fc0rXUFmQ" target="_blank" rel="noopener noreferrer" style="color:#176eaa;text-decoration:underline;">▶ WATCH REPLAY</a></td>
   <td><a href="#stats-jacksonville-dec3" style="color:#176eaa;text-decoration:underline;">View Stats</a> | <span style="color:#15803d;font-weight:bold;">PA WIN</span></td>
 </tr>
-            <tr>
+           <tr>
   <td>Dec 7, 2026</td>
   <td>
     <div class="team-matchup">
@@ -934,7 +1019,7 @@ margin: 5px 0;
         <div class="team-name">Sheridan Yellowjackets</div>
       </div>
 
-      <span class="matchup-vs">VS</span>
+      <span class="matchup-vs" style="white-space:nowrap;">29 - 50</span>
 
       <div class="matchup-team">
         <img src="pa-lady-bruins.png" alt="PA Lady Bruins">
@@ -944,14 +1029,13 @@ margin: 5px 0;
   </td>
   <td>Sheridan</td>
   <td>6:00 PM</td>
- <td><a href="https://youtu.be/FxyU0q2rGZw" target="_blank" rel="noopener noreferrer" style="color:#176eaa;text-decoration:underline;">▶ WATCH REPLAY</a></td>
-<td>
-  <strong>29 - 50</strong>
-  <br>
-  <span style="color:#15803d;font-weight:bold;">PA WIN</span>
-  <br>
-  <a href="#stats-sheridan-dec7" style="color:#176eaa;text-decoration:underline;">View Stats</a>
-</td>
+  <td>
+    <a href="https://youtu.be/FxyU0q2rGZw" target="_blank" rel="noopener noreferrer" style="color:#176eaa;text-decoration:underline;">▶ WATCH REPLAY</a>
+  </td>
+  <td>
+    <a href="#stats-sheridan-dec7" style="color:#176eaa;text-decoration:underline;">View Stats</a> |
+    <span style="color:#15803d;font-weight:bold;">PA WIN</span>
+  </td>
 </tr>
            <tr>
   <td>Dec 10, 2026</td>
@@ -1281,7 +1365,7 @@ margin: 5px 0;
     <div style="background:#061f38;color:white;padding:30px 20px;border-radius:12px;margin-top:25px;">
       <h3 style="color:#78c4f0;">2026–2027 GAME PERFORMANCE</h3>
       <p>Game-by-game performances from Brin's 2026–2027 basketball season.</p>  
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;">
+<div class="season-stats-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;">
 <div id="stats-whitehall-nov9" class="season-game" data-date="2026-11-09" data-result="win" data-points="19" data-rebounds="6" data-assists="4" data-steals="9" data-blocks="2" 
 data-turnovers="7" data-fouls="1" data-2pm="6" data-2pa="10" data-3pm="1" data-3pa="2" data-ftm="4" data-fta="8"
  style="scroll-margin-top:100px;background:#102a43;border:1px solid #c5a061;border-radius:10px;padding:20px;margin-top:20px;text-align:center;">
